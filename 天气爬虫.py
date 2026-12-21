@@ -15,6 +15,8 @@ def area():
     province=tree.xpath('/html/body/div[6]/div[1]/div/div/div/div/a/span/text()')
     pr_link=tree.xpath('/html/body/div[6]/div[1]/div/div/div/div/a/@href')
     # print(province,pr_link)
+    print(province[0])
+    print(pr_link[1])
     return province,pr_link
 # 通过各省链接获取各个地区链接
 def country(url):
@@ -28,6 +30,7 @@ def country(url):
     region=tree.xpath('/html/body/form/div/div/div/div/div/div/div/a/span//text()[normalize-space()]')
     links=tree.xpath('/html/body/form/div/div/div/div/div/div/div/a/@href') 
     links=['https://www.tianqihoubao.com/weather/'+x for x in links]
+    print(links[0])
     return region,links
 # 返回各地区数据
 def resp(url):
@@ -49,14 +52,14 @@ def resp(url):
     min_temp=tree.xpath('/html/body/form/div[3]/div[6]/div[1]/div/table/tr/td[8]/text()')
     min_temp=[x.replace('\xa0','').replace('℃','') for x in min_temp]
     
-    # print(date[0],weather[0],max_temp[0],min_temp[0])
+    print(date[0],weather[0],max_temp[0],min_temp[0])
     return date,weather,max_temp,min_temp
 # 将数据写入数据库
 def link(datas,region,links):
     conn=pymysql.connect(
-        host='117.72.121.249',
+        host='127.0.0.1',
         port=3306,
-        user='yttrg',
+        user='root',
         password='123456',
         database='test',
         charset='utf8mb4'
